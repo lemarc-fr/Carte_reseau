@@ -24,9 +24,9 @@ jobs:
 
       - name: Deploy on server
         run: |
-          ssh -o StrictHostKeyChecking=yes -p 18005 Marc@lemarc.fr << 'EOF_REMOTE'
+          ssh -o StrictHostKeyChecking=yes -p 18005 web@lemarc.fr << 'EOF_REMOTE'
             set -e
-            cd /home/Marc/Web/Carte_reseau/
+            cd /srv/web/carte_reseau/
             git pull --ff-only
             npm ci
             npx prisma generate   # client à jour avant le seed (le build le régénère aussi)
@@ -35,5 +35,5 @@ jobs:
             npm run db:seed:build
             npm run db:seed
             npm run build
-            sudo -n systemctl restart carte_reseau.service
+            systemctl restart carte_reseau.service
           EOF_REMOTE
