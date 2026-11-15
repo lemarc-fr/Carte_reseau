@@ -39,6 +39,8 @@ Répondre en français, code et commentaires en français, style du code environ
 - Serveur de test : `npm run build` puis `BACK_FILL_START= npx next start -p 3100`.
 
 ## Base et déploiement
+- Prod : rôle PostgreSQL `carte_reseau` (propriétaire de `nuclear_production` et de ses tables,
+  ni superutilisateur ni CREATEDB) ; les nouvelles tables des migrations lui appartiennent.
 - `.env` local -> base `carte_reseau_dev`. Jamais de migration ni de seed à la main sur
   `nuclear_production` (prod). Migrations additives (l'ancien serveur tourne pendant le déploiement).
 - Push sur `master` = déploiement automatique (`.github/workflows/deploy.yml` : npm ci, prisma
