@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import 'maplibre-gl/dist/maplibre-gl.css';
 
@@ -20,7 +21,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Mesure d'audience sans cookie : Umami auto-hébergé sur stats.lemarc.fr */}
+        <Script
+          src="https://stats.lemarc.fr/script.js"
+          data-website-id="5533a1aa-94ec-4cbc-85c2-ddd58b3a6ead"
+          data-domains="carte-reseau.lemarc.fr,carte_reseau.lemarc.fr"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }
