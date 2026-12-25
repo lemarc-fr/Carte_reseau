@@ -170,6 +170,15 @@ export async function aggregateDays(fromDay: string, series: string, timeZone: s
   return new Set(rows.map((r) => r.day));
 }
 
+/** Dernière écriture de la production totale de chaque pays (code -> epoch ms). */
+export async function lastUpdates(): Promise<Map<string, number>> {
+  const rows = await prisma.$queryRaw<{ code: string; updated: Date }[]>`
+    SELECT split_part(series, ':', 1) AS code, MAX(updated_date) AS updated
+    FROM aggregate_readings WHERE series LIKE '%:TOTAL' GROUP BY 1
+  `;
+  return new Map(rows.map((r) => [r.code, r.updated.getTime()]));
+}
+
 /** Note les jours `days` comme publiés en entier par `source`. */
 export async function markDays(source: string, days: string[]): Promise<void> {
   if (!days.length) return;

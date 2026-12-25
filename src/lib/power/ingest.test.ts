@@ -3,7 +3,7 @@ import type { Country, Source } from './types';
 
 vi.mock('../downsample', () => ({ downsampleOldHourlyData: vi.fn(async () => ({})) }));
 const { downsampleOldHourlyData } = await import('../downsample');
-const { backfillHistory, backfillStart, ingestDays, syncRecent } = await import('./ingest');
+const { backfillHistory, backfillStart, ingestDays, leastRecentFirst, syncRecent } = await import('./ingest');
 
 function source(maxDays: number, ingest: Source['ingest'] = async () => 1, extra: Partial<Source> = {}): Source {
   return { name: 'test', maxDays, ingest: vi.fn(ingest), daysWithData: async () => new Set<string>(), ...extra };
@@ -115,6 +115,14 @@ describe('syncRecent', () => {
     await vi.runAllTimersAsync();
     expect(await run).toBe(5);
     expect(downsampleOldHourlyData).not.toHaveBeenCalled();
+  });
+});
+
+describe('leastRecentFirst', () => {
+  it('place les pays sans donnée puis les moins récents en tête', () => {
+    const list = ['AT', 'BE', 'SK'].map((code) => ({ ...country([]), code }));
+    const updates = new Map([['AT', 200], ['BE', 100]]);
+    expect(leastRecentFirst(list, updates).map((c) => c.code)).toEqual(['SK', 'BE', 'AT']);
   });
 });
 

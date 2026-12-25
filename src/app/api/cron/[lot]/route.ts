@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 300; // maximum du plan Hobby ; une synchronisation coupée reprend au passage suivant
 
 // Pays synchronisés ensemble, quelques-uns à la fois
-const EUROPE_CONCURRENCY = 4;
+const EUROPE_CONCURRENCY = 8;
 const MAIN_COUNTRIES = ['FR', 'GB'];
 
 // Tâches planifiées de Vercel (vercel.json), à la place des minuteurs de instrumentation.ts
