@@ -1,6 +1,7 @@
 import { downsampleOldHourlyData } from '../downsample';
 import { COUNTRIES } from './countries';
 import { addDays, dayIn, hourIn } from './days';
+import { lastUpdates } from './store';
 import type { Country, Source } from './types';
 
 // Synchronisation générique : pour chaque pays (countries.ts), chaque source est mise
@@ -174,15 +175,21 @@ function syncRecentOnce(): Promise<number> {
   return running;
 }
 
+/** Pays sans donnée d'abord, puis du moins récemment au plus récemment mis à jour. */
+export function leastRecentFirst(countries: Country[], updates: Map<string, number>): Country[] {
+  return [...countries].sort((a, b) => (updates.get(a.code) ?? 0) - (updates.get(b.code) ?? 0));
+}
+
 /**
  * Synchronise une fois les pays retenus par `filter`, `concurrency` à la fois (tâches
- * planifiées). Un pays en échec n'empêche pas les autres.
+ * planifiées). Un pays en échec n'empêche pas les autres. Une exécution coupée par la durée
+ * maximale de la fonction laisse les pays restants en tête de la suivante.
  */
 export async function syncCountries(
   filter: (country: Country) => boolean,
   concurrency: number
 ): Promise<{ rows: number; failed: string[] }> {
-  const queue = enabledCountries().filter(filter);
+  const queue = leastRecentFirst(enabledCountries().filter(filter), await lastUpdates());
   const failed: string[] = [];
   let rows = 0;
   const worker = async () => {
