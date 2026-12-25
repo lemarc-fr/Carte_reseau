@@ -50,3 +50,6 @@ __pycache__/
 dataset/gb/scripts/matches.txt
 dataset/gb/scripts/unmatched.txt
 test-output/
+
+# turborepo
+.turbo

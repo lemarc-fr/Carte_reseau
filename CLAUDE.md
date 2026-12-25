@@ -34,6 +34,8 @@ Répondre en français, code et commentaires en français, style du code environ
 - Vérifier : `npx tsc --noEmit -p .`, `npx eslint .`, `npm test` (vitest, sans réseau ni base).
 - Tests réels (réseau, .env) : `TEST_BASE_URL=http://localhost:3100 npm run test:integration`
   (téléchargement et traitement du vent, capture de `/test/wind` dans `test-output/wind.png`).
+- CI (Vercel CI, à chaque push) : tâches `ci` de `turbo.json` (lint, typecheck, test) ; en local
+  `npx turbo run lint typecheck test`. Régénérer `package-lock.json` avec npm 12 (npm 11 en retire des entrées).
 - `npm run build` exécute `prisma generate` ; après install ou changement de schéma :
   `npx prisma generate` (npm 12 bloque les scripts d'installation).
 - Serveur de test : `npm run build` puis `BACK_FILL_START= npx next start -p 3100`.
