@@ -1,0 +1,31 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "db:generate": {
+      "outputs": [
+        "node_modules/.prisma/client/**"
+      ]
+    },
+    "lint": {
+      "tags": [
+        "ci"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "db:generate"
+      ],
+      "tags": [
+        "ci"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "db:generate"
+      ],
+      "tags": [
+        "ci"
+      ]
+    }
+  }
+}
