@@ -174,6 +174,32 @@ function syncRecentOnce(): Promise<number> {
   return running;
 }
 
+/**
+ * Synchronise une fois les pays retenus par `filter`, `concurrency` à la fois (tâches
+ * planifiées). Un pays en échec n'empêche pas les autres.
+ */
+export async function syncCountries(
+  filter: (country: Country) => boolean,
+  concurrency: number
+): Promise<{ rows: number; failed: string[] }> {
+  const queue = enabledCountries().filter(filter);
+  const failed: string[] = [];
+  let rows = 0;
+  const worker = async () => {
+    for (let country = queue.shift(); country; country = queue.shift()) {
+      try {
+        const written = await syncRecent(country);
+        rows += written;
+      } catch (err) {
+        failed.push(country.code);
+        console.error(`[production] synchronisation ${country.code} échouée :`, (err as Error).message);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return { rows, failed };
+}
+
 export function startProductionRefresh() {
   if (intervalId) return;
   const countries = enabledCountries();

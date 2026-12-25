@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:vercel",
+  "schedules": {
+    "production-principale": {
+      "schedule": "5 * * * *",
+      "path": "/api/cron/principal",
+      "requestMethod": "GET"
+    },
+    "production-europe": {
+      "schedule": "25 */3 * * *",
+      "path": "/api/cron/europe",
+      "requestMethod": "GET"
+    },
+    "resume-quotidien": {
+      "schedule": "45 2 * * *",
+      "path": "/api/cron/resume",
+      "requestMethod": "GET"
+    }
+  }
+}

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "build:vercel": "prisma generate && if [ \"$VERCEL_ENV\" = production ]; then npm run db:migrate && npm run db:seed:build && npm run db:seed; fi && next build",
     "start": "next start",
     "lint": "eslint",
     "db:migrate": "prisma migrate deploy",

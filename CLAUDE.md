@@ -45,6 +45,9 @@ Répondre en français, code et commentaires en français, style du code environ
   `nuclear_production` (prod). Migrations additives (l'ancien serveur tourne pendant le déploiement).
 - Push sur `master` = déploiement automatique (`.github/workflows/deploy.yml` : npm ci, prisma
   generate, npm test, migrate, seed, build, restart). Ne pas déployer à la main.
+- Vercel (projet `carte-reseau`, `vercel.json`) : même push ; `build:vercel` migre et seede la base Prisma
+  Postgres rattachée (`EXTERNAL_DATABASE_URL*`), tâches planifiées `api/cron/[lot]` (CRON_SECRET) au lieu des
+  minuteurs de `instrumentation.ts`.
 - Avant de pousser : `git fetch` (l'utilisateur pousse parfois des instantanés « a »).
 - Secrets uniquement dans `.env` (non versionné).
 
